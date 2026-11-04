@@ -162,7 +162,7 @@ def checkToGoLeft(leftThumb, rightShoulder):
       
 
    if leftCounter >= 5:
-      oscout.sendMessage("/Right")
+      oscout.sendMessage("/Left")
 
 
 
