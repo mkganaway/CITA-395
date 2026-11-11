@@ -775,7 +775,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   receiver: {fileID: 1669991786}
   playerTransform: {fileID: 1057751043}
-  moveSpeed: 10
+  moveSpeed: 1
 --- !u!114 &1669991786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -791,7 +791,7 @@ MonoBehaviour:
   _autoConnect: 1
   _closeOnPause: 0
   _mapBundle: {fileID: 0}
-  _workInEditor: 0
+  _workInEditor: 1
   _localHostMode: 0
   _localHost: 10.5.153.28
   _localPort: 57110
