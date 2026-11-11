@@ -94,6 +94,7 @@ def checkToGoForward(leftThumb, rightThumb, rightShoulder):
 
          # if movement exists, send it!
          oscout.sendMessage("/Forward")
+         print("Forward")
 
 
 
@@ -106,7 +107,7 @@ def checkToGoRight(rightThumb, rightShoulder):
    if rightThumb.visibility > 0.8:
 
       # is the palm extended?
-      if rightThumb.z < (rightShoulder.z - 0.5):
+      if rightThumb.z < (rightShoulder.z - 0.7):
          
          # check for a rightward trajectory
          if prevRightX != None:
@@ -129,6 +130,7 @@ def checkToGoRight(rightThumb, rightShoulder):
       
       # if movement exists, send it!
       oscout.sendMessage("/Right")
+      print("Right")
 
 
    prevRightX = rightThumb.x
@@ -143,7 +145,7 @@ def checkToGoLeft(leftThumb, rightShoulder):
    if leftThumb.visibility > 0.8:
 
       # is the palm extended?
-      if leftThumb.z < (rightShoulder.z - 0.5):
+      if leftThumb.z < (rightShoulder.z - 0.7):
          
          # check for a leftward trajectory
          if prevLeftX != None:
@@ -164,6 +166,7 @@ def checkToGoLeft(leftThumb, rightShoulder):
 
    if leftCounter >= 5:
       oscout.sendMessage("/Left")
+      print("Left")
 
 
 
