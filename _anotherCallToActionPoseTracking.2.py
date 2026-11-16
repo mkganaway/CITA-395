@@ -84,13 +84,13 @@ def convertFrame( frame ):
 
 
 # check for forward movement
-def checkToGoForward(leftThumb, rightThumb, rightShoulder):
+def checkToGoForward(leftPalm, rightPalm, rightShoulder):
 
    # are the palms visible?
-   if leftThumb.visibility > 0.8 and rightThumb.visibility > 0.8:
+   if leftPalm.visibility > 0.8 and rightPalm.visibility > 0.8:
 
       # check if we're in the position to move forward
-      if leftThumb.z < (rightShoulder.z - 0.7) and rightThumb.z < (rightShoulder.z - 0.7):
+      if leftPalm.z < (rightShoulder.z - 0.7) and rightPalm.z < (rightShoulder.z - 0.7):
 
          # if movement exists, send it!
          oscout.sendMessage("/Forward")
@@ -99,20 +99,20 @@ def checkToGoForward(leftThumb, rightThumb, rightShoulder):
 
 
 # check for right movement
-def checkToGoRight(rightThumb, rightShoulder):
+def checkToGoRight(rightPalm, rightShoulder):
 
    global prevRightX, rightCounter
    
    # are the palms visible?
-   if rightThumb.visibility > 0.8:
+   if rightPalm.visibility > 0.8:
 
       # is the palm extended?
-      if rightThumb.z < (rightShoulder.z - 0.7):
+      if rightPalm.z < (rightShoulder.z - 0.7):
          
          # check for a rightward trajectory
          if prevRightX != None:
 
-            if rightThumb.x > prevRightX:
+            if rightPalm.x > prevRightX:
 
                rightCounter += 1
 
@@ -126,31 +126,31 @@ def checkToGoRight(rightThumb, rightShoulder):
       rightCounter = 0
 
       
-   if rightCounter >= 5:
+   if rightCounter >= 10:
       
       # if movement exists, send it!
       oscout.sendMessage("/Right")
       print("Right")
 
 
-   prevRightX = rightThumb.x
+   prevRightX = rightPalm.x
 
 
 # check for left movement
-def checkToGoLeft(leftThumb, rightShoulder):
+def checkToGoLeft(leftPalm, rightShoulder):
 
    global prevLeftX, leftCounter
    
    # are the palms visible?
-   if leftThumb.visibility > 0.8:
+   if leftPalm.visibility > 0.8:
 
       # is the palm extended?
-      if leftThumb.z < (rightShoulder.z - 0.7):
+      if leftPalm.z < (rightShoulder.z - 0.7):
          
          # check for a leftward trajectory
          if prevLeftX != None:
 
-            if leftThumb.x < prevLeftX:
+            if leftPalm.x < prevLeftX:
 
                leftCounter += 1
 
@@ -164,13 +164,13 @@ def checkToGoLeft(leftThumb, rightShoulder):
       leftCounter = 0
       
 
-   if leftCounter >= 5:
+   if leftCounter >= 10:
       oscout.sendMessage("/Left")
       print("Left")
 
 
 
-   prevLeftX = leftThumb.x
+   prevLeftX = leftPalm.x
 
 
 
@@ -203,13 +203,13 @@ def draw():
       if poseResults.pose_landmarks:
          rightShoulder = poseResults.pose_landmarks.landmark[12]  # isolate right shoulder
 
-         rightThumb = poseResults.pose_landmarks.landmark[22]  # isolate right thumb (flipped for our view)
-         leftThumb  = poseResults.pose_landmarks.landmark[21]  # isolate left thumb (flipped for our view)
+         rightPalm = poseResults.pose_landmarks.landmark[15]  # isolate right thumb (flipped for our view)
+         leftPalm  = poseResults.pose_landmarks.landmark[16]  # isolate left thumb (flipped for our view)
 
-         checkToGoForward(rightThumb, leftThumb, rightShoulder)
+         checkToGoForward(rightPalm, leftPalm, rightShoulder)
 
-         checkToGoRight(rightThumb, rightShoulder)
-         checkToGoLeft(leftThumb, rightShoulder)
+         checkToGoRight(rightPalm, rightShoulder)
+         checkToGoLeft(leftPalm, rightShoulder)
 
       # requrired to display video
       cv2.waitKey(1)
