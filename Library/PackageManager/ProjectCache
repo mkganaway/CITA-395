@@ -5,16 +5,26 @@ m_ProjectFiles:
     m_ContentTrackingEnabled: 1
     m_ModificationDate:
       serializedVersion: 2
+<<<<<<< HEAD
       ticks: 639304409536362727
     m_Hash: 3065248453
+=======
+      ticks: 639304394020000000
+    m_Hash: 3181835254
+>>>>>>> e6d10c43d493e58e396d676223ab9e97c11c78a9
   m_LockFileStatus:
     m_FilePath: C:/GitHub/CITA-395/Packages/packages-lock.json
     m_PathExists: 1
     m_ContentTrackingEnabled: 1
     m_ModificationDate:
       serializedVersion: 2
+<<<<<<< HEAD
       ticks: 639304409536362727
     m_Hash: 3328310992
+=======
+      ticks: 639304394020000000
+    m_Hash: 3721865643
+>>>>>>> e6d10c43d493e58e396d676223ab9e97c11c78a9
 m_EmbeddedPackageManifests:
   m_ManifestsStatus: {}
 m_LocalPackages:
