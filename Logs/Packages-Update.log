@@ -71,3 +71,30 @@ The following packages were added:
   com.unity.timeline@1.7.7
   com.unity.visualeffectgraph@14.0.12
   com.unity.visualscripting@1.9.4
+
+=== Sun Nov 22 12:48:52 2026
+
+Packages were changed.
+Update Mode: updateDependencies
+
+The following packages were updated:
+  com.unity.render-pipelines.core from version 14.0.11 to 14.0.12
+  com.unity.render-pipelines.universal from version 14.0.11 to 14.0.12
+
+=== Sun Nov 22 12:48:52 2026
+
+Packages were changed.
+Update Mode: mergeDefaultDependencies
+
+The following packages were added:
+  com.unity.render-pipelines.core@14.0.12
+  com.unity.render-pipelines.universal-config@14.0.10
+
+=== Sun Nov 22 13:17:51 2026
+
+Packages were changed.
+Update Mode: updateDependencies
+
+The following packages were updated:
+  com.unity.render-pipelines.core from version 14.0.11 to 14.0.12
+  com.unity.render-pipelines.universal from version 14.0.11 to 14.0.12

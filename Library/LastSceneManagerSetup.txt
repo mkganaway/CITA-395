@@ -1,9 +1,5 @@
 sceneSetups:
-<<<<<<< HEAD
-- path: Assets/Scenes/First Level.unity
-=======
-- path: Assets/Scenes/Anna's Map.unity
->>>>>>> main
+- path: Assets/Scenes/Mila's Quadrant.unity
   isLoaded: 1
   isActive: 1
   isSubScene: 0
