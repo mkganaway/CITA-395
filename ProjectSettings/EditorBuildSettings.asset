@@ -8,4 +8,22 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Anna's Map.unity
     guid: 112d7497b199849e6ae23153a4b873f5
+  - enabled: 1
+    path: Assets/Densel Assets/FactoryInterior.unity
+    guid: 005dc6140e97d464d9b86fa3dbdd2f18
+  - enabled: 1
+    path: Assets/Densel Assets/Hallway + Office/Scene/DefaultRoom.unity
+    guid: 763316e9da341aa4dbf46934cad5e5ed
+  - enabled: 0
+    path: Assets/Densel Assets/Hallway + Office/Scene/AnomalyRoom1.unity
+    guid: d86ccafcb6fe26849a6b30ccb9e31663
+  - enabled: 0
+    path: Assets/Densel Assets/Hallway + Office/Scene/AnomalyRoom2.unity
+    guid: b9128809fffcfde42acdd8a31b224c64
+  - enabled: 0
+    path: Assets/Densel Assets/Hallway + Office/Scene/AnomalyRoom3.unity
+    guid: c77a1f59d11db0a409010988e0de2c31
+  - enabled: 1
+    path: Assets/Densel Assets/Hallway + Office/Scene/Office.unity
+    guid: b51a458a3806e8b4ca00e7b8b3ad3406
   m_configObjects: {}

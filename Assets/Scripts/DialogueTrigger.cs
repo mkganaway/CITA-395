@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class DialogueTrigger : MonoBehaviour
@@ -14,7 +13,13 @@ public class DialogueTrigger : MonoBehaviour
         {
             Debug.Log("Player entered dialogue trigger!");
 
-            dialogueManager.ShowDialogue(dialogueMessage);
+            if (dialogueManager != null)
+            {
+                dialogueManager.ShowDialogue(dialogueMessage);
+            }
+
+            // Deletes this trigger object so the dialogue only plays once
+            Destroy(gameObject);
         }
     }
 }
