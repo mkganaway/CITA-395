@@ -5,7 +5,7 @@ m_ProjectFiles:
     m_ContentTrackingEnabled: 1
     m_ModificationDate:
       serializedVersion: 2
-      ticks: 639309698104157324
+      ticks: 639309748269387247
     m_Hash: 3872509447
   m_LockFileStatus:
     m_FilePath: C:/GitHub/CITA-395/Packages/packages-lock.json
@@ -13,14 +13,14 @@ m_ProjectFiles:
     m_ContentTrackingEnabled: 1
     m_ModificationDate:
       serializedVersion: 2
-      ticks: 639309698104157324
+      ticks: 639309748269508015
     m_Hash: 2938424151
 m_EmbeddedPackageManifests:
   m_ManifestsStatus: {}
 m_LocalPackages:
   m_LocalFileStatus: []
 m_ProjectPath: C:/GitHub/CITA-395/Packages
-m_EditorVersion: 2022.3.62f2 (7670c08855a9)
+m_EditorVersion: 2022.3.62f1 (4af31df58517)
 m_ResolvedPackages:
 - packageId: com.unity.cinemachine@2.10.3
   testable: 0
@@ -135,6 +135,7 @@ m_ResolvedPackages:
     - 3.1.5
     - 3.1.6
     - 3.1.7
+    - 3.1.8
     compatible:
     - 2.10.3
     - 2.10.4
@@ -157,6 +158,7 @@ m_ResolvedPackages:
     - 3.1.5
     - 3.1.6
     - 3.1.7
+    - 3.1.8
     recommended: 2.10.7
     deprecated: []
   dependencies:
@@ -1134,6 +1136,7 @@ m_ResolvedPackages:
     - 5.3.1
     - 5.3.2
     - 5.3.3
+    - 5.3.4
     compatible:
     - 5.0.6
     recommended: 5.0.6

@@ -8,7 +8,8 @@ public class OSCPoseReceiver : MonoBehaviour
 
     [Header("Target Player Settings")]
     [SerializeField] private Transform playerTransform;
-    [SerializeField] private float moveSpeed = 1f;
+    [SerializeField] private float moveSpeed = 6f;    // Units per second
+    [SerializeField] private float turnSpeed = 45f;   // Degrees per second (lower = slower turn)
 
     // Stores current movement direction to apply continuously in Update
     private Vector3 currentMoveDirection = Vector3.zero;
@@ -42,9 +43,8 @@ public class OSCPoseReceiver : MonoBehaviour
             // Turn left or right
             else
             {
-
                 float turnDirection = currentMoveDirection.x; // 1 is right, -1 is left
-                playerTransform.Rotate(Vector3.up, turnDirection * moveSpeed * 90f * Time.deltaTime, Space.World);
+                playerTransform.Rotate(Vector3.up, turnDirection * turnSpeed * Time.deltaTime, Space.World);
             }
 
             // Clear movement if Python stops sending pose signals
