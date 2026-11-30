@@ -21863,7 +21863,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7765035055222209735, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7765035055222209735, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
       propertyPath: walkSpeed
