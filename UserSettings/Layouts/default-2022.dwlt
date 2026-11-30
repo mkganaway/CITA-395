@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1280
     height: 629.3334
   m_ShowMode: 4
-  m_Title: Scene
+  m_Title: Hierarchy
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -339,9 +339,9 @@ MonoBehaviour:
     m_IsLocked: 0
   m_FolderTreeState:
     scrollPos: {x: 0, y: 367.6667}
-    m_SelectedIDs: 24930000
-    m_LastClickedID: 37668
-    m_ExpandedIDs: 0000000000920000029200000492000006920000089200000a9200000c9200000e920000109200001292000014920000169200001892000000ca9a3b
+    m_SelectedIDs: 8c920000
+    m_LastClickedID: 37516
+    m_ExpandedIDs: 00000000f4900000f6900000f8900000fa900000fc900000fe90000000910000029100000491000006910000089100000a9100000c91000000ca9a3b
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -369,7 +369,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 0000000000920000029200000492000006920000089200000a9200000c9200000e9200001092000012920000149200001692000018920000
+    m_ExpandedIDs: 00000000f4900000f6900000f8900000fa900000fc900000fe90000000910000029100000491000006910000089100000a9100000c910000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -421,7 +421,7 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
     m_NewAssetIndexInList: -1
-    m_ScrollPosition: {x: 0, y: 0}
+    m_ScrollPosition: {x: 0, y: 89}
     m_GridSize: 64
   m_SkipHiddenPackages: 0
   m_DirectoriesAreaWidth: 207
@@ -461,24 +461,24 @@ MonoBehaviour:
     m_OverlaysVisible: 1
   m_SceneHierarchy:
     m_TreeViewState:
-      scrollPos: {x: 0, y: 0}
+      scrollPos: {x: 0, y: 28}
       m_SelectedIDs: 
       m_LastClickedID: 0
-      m_ExpandedIDs: 78f6ffff80f6ffffc6f8ffff3e7f0000d27f0000ee7f0000
+      m_ExpandedIDs: 1aefffffdafafffffc7a00006c7c0000
       m_RenameOverlay:
         m_UserAcceptedRename: 0
-        m_Name: Artifact 1 (Field)
-        m_OriginalName: Artifact 1 (Field)
+        m_Name: 
+        m_OriginalName: 
         m_EditFieldRect:
           serializedVersion: 2
           x: 0
           y: 0
           width: 0
           height: 0
-        m_UserData: -5552
+        m_UserData: 0
         m_IsWaitingForDelay: 0
         m_IsRenaming: 0
-        m_OriginalEventType: 0
+        m_OriginalEventType: 11
         m_IsRenamingFilename: 0
         m_ClientGUIView: {fileID: 8}
       m_SearchString: 
@@ -982,9 +982,9 @@ MonoBehaviour:
   m_PlayAudio: 0
   m_AudioPlay: 0
   m_Position:
-    m_Target: {x: -772.2083, y: 167.91577, z: 718.06}
+    m_Target: {x: -693.11755, y: 138.61252, z: 1363.2651}
     speed: 2
-    m_Value: {x: -772.2083, y: 167.91577, z: 718.06}
+    m_Value: {x: -693.1433, y: 138.61288, z: 1363.2659}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1030,13 +1030,13 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: -0.020279977, y: 0.79576254, z: -0.6047035, w: -0.026676852}
+    m_Target: {x: 0.27797183, y: 0.38526803, z: -0.12290179, w: 0.8713339}
     speed: 2
-    m_Value: {x: -0.03860067, y: 0.7993473, z: -0.5974006, w: -0.051638473}
+    m_Value: {x: 0.27871576, y: 0.3860105, z: -0.1235641, w: 0.870658}
   m_Size:
-    m_Target: 742.01416
+    m_Target: 24.269114
     speed: 2
-    m_Value: 742.01416
+    m_Value: 25.412683
   m_Ortho:
     m_Target: 0
     speed: 2
