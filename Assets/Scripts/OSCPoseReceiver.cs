@@ -1,5 +1,6 @@
 using UnityEngine;
 using extOSC;
+using TMPro; // Required for TextMeshPro UI
 
 public class OSCPoseReceiver : MonoBehaviour
 {
@@ -11,6 +12,10 @@ public class OSCPoseReceiver : MonoBehaviour
     [SerializeField] private float moveSpeed = 6f;    // Units per second
     [SerializeField] private float turnSpeed = 45f;   // Degrees per second (lower = slower turn)
 
+    [Header("HUD Settings")]
+    [SerializeField] private TMP_Text statusText;     // Assign your Canvas TextMeshPro object here
+    [SerializeField] private string idleText = "";    // Leave empty to hide text when stopped
+
     // Stores current movement direction to apply continuously in Update
     private Vector3 currentMoveDirection = Vector3.zero;
     private float movementResetTimer = 0f;
@@ -20,6 +25,8 @@ public class OSCPoseReceiver : MonoBehaviour
     {
         if (receiver == null)
             receiver = GetComponent<OSCReceiver>();
+
+        UpdateStatusText(idleText);
 
         // Bind address paths sent by Python script
         receiver.Bind("/Forward", OnReceiveForward);
@@ -39,12 +46,14 @@ public class OSCPoseReceiver : MonoBehaviour
             if (currentMoveDirection == Vector3.forward)
             {
                 playerTransform.Translate(currentMoveDirection * moveSpeed * Time.deltaTime, Space.Self);
+                UpdateStatusText("Forward");
             }
             // Turn left or right
             else
             {
                 float turnDirection = currentMoveDirection.x; // 1 is right, -1 is left
                 playerTransform.Rotate(Vector3.up, turnDirection * turnSpeed * Time.deltaTime, Space.World);
+                UpdateStatusText(turnDirection > 0 ? "Turning Right" : "Turning Left");
             }
 
             // Clear movement if Python stops sending pose signals
@@ -52,6 +61,7 @@ public class OSCPoseReceiver : MonoBehaviour
             if (movementResetTimer > RESET_TIMEOUT)
             {
                 currentMoveDirection = Vector3.zero;
+                UpdateStatusText(idleText);
             }
         }
     }
@@ -100,5 +110,13 @@ public class OSCPoseReceiver : MonoBehaviour
     {
         currentMoveDirection = direction;
         movementResetTimer = 0f; // Reset timeout counter whenever a valid frame arrives
+    }
+
+    private void UpdateStatusText(string message)
+    {
+        if (statusText != null && statusText.text != message)
+        {
+            statusText.text = message;
+        }
     }
 }
