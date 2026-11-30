@@ -86,6 +86,7 @@ MonoBehaviour:
   artifactDisplayImage: {fileID: 0}
   artifactPopupText: {fileID: 0}
   displayDuration: 5
+  thanksForPlayingPanel: {fileID: 0}
 --- !u!1001 &1001314940423003393
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -524,6 +525,30 @@ PrefabInstance:
     - target: {fileID: 2212050686395011306, guid: a5b4c9141ccdd4f52977c4205ce40a59, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838635272493955076, guid: a5b4c9141ccdd4f52977c4205ce40a59, type: 3}
+      propertyPath: m_Size.x
+      value: 55.492443
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838635272493955076, guid: a5b4c9141ccdd4f52977c4205ce40a59, type: 3}
+      propertyPath: m_Size.y
+      value: 0.93086535
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838635272493955076, guid: a5b4c9141ccdd4f52977c4205ce40a59, type: 3}
+      propertyPath: m_Size.z
+      value: 1.5453513
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838635272493955076, guid: a5b4c9141ccdd4f52977c4205ce40a59, type: 3}
+      propertyPath: m_Center.x
+      value: 5.612721
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838635272493955076, guid: a5b4c9141ccdd4f52977c4205ce40a59, type: 3}
+      propertyPath: m_Center.y
+      value: -0.034567125
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838635272493955076, guid: a5b4c9141ccdd4f52977c4205ce40a59, type: 3}
+      propertyPath: m_Center.z
+      value: -0.014753267
       objectReference: {fileID: 0}
     - target: {fileID: 4838635272493955076, guid: a5b4c9141ccdd4f52977c4205ce40a59, type: 3}
       propertyPath: m_IsTrigger
