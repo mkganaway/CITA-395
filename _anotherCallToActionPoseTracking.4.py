@@ -52,16 +52,6 @@ pose = mpPose.Pose(model_complexity = 1,
                    min_tracking_confidence = 0.7 )    # pose tracking threshold
 
 
-# provide wiggle-room for movememt
-wiggleRoom = 10
-
-# remember hand positions
-prevRightX = None
-prevLeftX  = None
-
-rightCounter = 0
-leftCounter = 0
-
 
 # downsample, flip and convert frames to RGB
 def convertFrame( frame ):
@@ -88,46 +78,28 @@ def convertFrame( frame ):
 # check for pose
 def checkForPose( rightShoulder, rightPalm, leftShoulder, leftPalm ):
 
-   global oscMessage, prevRightX, rightCounter, prevLeftX, leftCounter
+   global oscMessage
 
-   # if shoulders visible, begin checking for poses
-   if leftShoulder.visibility > 0.8 and rightShoulder.visibility > 0.8:
+   if leftShoulder.visibility <= 0.8 or rightShoulder.visibility <= 0.8:
+     oscMessage = None
+     return
 
-      ## FORWARD MOVEMENT
-      # are the palms visible?
-      if leftPalm.visibility > 0.8 and rightPalm.visibility > 0.8:
+   both_visible = leftPalm.visibility > 0.8 and rightPalm.visibility > 0.8
+   both_extended = (
+     leftPalm.z < (leftShoulder.z - 0.5)
+     and rightPalm.z < (rightShoulder.z - 0.5)
+   )
+   right_extended = rightPalm.visibility > 0.8 and rightPalm.z < (rightShoulder.z - 0.5)
+   left_extended = leftPalm.visibility > 0.8 and leftPalm.z < (leftShoulder.z - 0.5)
 
-         # check if we're in the position to move forward
-         if leftPalm.z < (leftShoulder.z - 0.7) and rightPalm.z < (rightShoulder.z - 0.7):
-
-            oscMessage = "/Forward"
-
-
-      ## RIGHT MOVEMENT
-      # are the palms visible?
-      elif rightPalm.visibility > 0.8:
-
-         # is the palm extended?
-         if rightPalm.z < (rightShoulder.z - 0.7):
-
-            oscMessage = "/Right"
-
-
-
-
-      ## LEFT MOVEMENT
-      # are the palms visible?
-      elif leftPalm.visibility > 0.8:
-
-         # is the palm extended?
-         if leftPalm.z < (leftShoulder.z - 0.7):
-            
-            oscMessage = "/Left"
-
-      else:
-
-         oscMessage = None
-
+   if both_visible and both_extended:
+     oscMessage = "/Forward"
+   elif right_extended and not left_extended:
+     oscMessage = "/Right"
+   elif left_extended and not right_extended:
+     oscMessage = "/Left"
+   else:
+     oscMessage = None
 
    
 
@@ -163,26 +135,27 @@ def draw():
          rightShoulder = poseResults.pose_landmarks.landmark[11]  # isolate right shoulder
          leftShoulder  = poseResults.pose_landmarks.landmark[12]  # isolate left shoulder
 
-         rightPalm = poseResults.pose_landmarks.landmark[15]  # isolate right thumb 
-         leftPalm  = poseResults.pose_landmarks.landmark[16]  # isolate left thumb 
+         rightPalm = poseResults.pose_landmarks.landmark[15]  # isolate right palm 
+         leftPalm  = poseResults.pose_landmarks.landmark[16]  # isolate left palm 
 
          checkForPose( rightShoulder, rightPalm, leftShoulder, leftPalm )
 
 
-   if count % 5 == 0:
+   #if count % 5 == 0:
       
-      if oscMessage is not None:
-         oscout.sendMessage(oscMessage)
-         print(oscMessage)
+   if oscMessage is not None:
+      oscout.sendMessage(oscMessage)
+      print(oscMessage)
 
-      # requrired to display video
-      cv2.waitKey(1)
+   # requrired to display video
+   cv2.waitKey(1)
 
    # keep track of which frame we're on
    count += 1
 
 # show video with pose tracking
 automate( draw )
+
 
 
 
