@@ -1205,6 +1205,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.2490215, y: 2.2638564, z: 0.48449415}
   m_Center: {x: 0.14237994, y: 1.0617874, z: -0.2577573}
+--- !u!1 &862995142 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2297933044287915609, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
+  m_PrefabInstance: {fileID: 1682417286}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &922160984
 GameObject:
   m_ObjectHideFlags: 0
@@ -2646,13 +2651,40 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2297933044287915609, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1682417290}
   m_SourcePrefab: {fileID: 100100000, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
 --- !u!4 &1682417287 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2571804009058360807, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
   m_PrefabInstance: {fileID: 1682417286}
   m_PrefabAsset: {fileID: 0}
+--- !u!143 &1682417289 stripped
+CharacterController:
+  m_CorrespondingSourceObject: {fileID: 5158033882322721241, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
+  m_PrefabInstance: {fileID: 1682417286}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1682417290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 862995142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 018cdef918c3d5340b1328218492d3c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  receiver: {fileID: 1824729812}
+  characterController: {fileID: 1682417289}
+  moveSpeed: 6
+  turnSpeed: 45
+  gravity: 2
+  statusText: {fileID: 1014914392}
+  idleText: Idle
 --- !u!1001 &1691885835
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2907,6 +2939,17 @@ RectTransform:
   m_AnchoredPosition: {x: -15.000076, y: 7}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1824729812 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7215105219784823612, guid: 4ad1edc9becc11d4d805e436701c0e85, type: 3}
+  m_PrefabInstance: {fileID: 1198680216}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbba286dc10e549b2bdec947ef8dbd3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1848517583
 GameObject:
   m_ObjectHideFlags: 0

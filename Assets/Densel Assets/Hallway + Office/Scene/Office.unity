@@ -4312,6 +4312,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4ad1edc9becc11d4d805e436701c0e85, type: 3}
+--- !u!114 &1863409654 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7215105219784823612, guid: 4ad1edc9becc11d4d805e436701c0e85, type: 3}
+  m_PrefabInstance: {fileID: 1863409653}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbba286dc10e549b2bdec947ef8dbd3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1982328980
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4485,8 +4496,40 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2297933044287915609, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2028601220}
   m_SourcePrefab: {fileID: 100100000, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
+--- !u!143 &2028601218 stripped
+CharacterController:
+  m_CorrespondingSourceObject: {fileID: 5158033882322721241, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
+  m_PrefabInstance: {fileID: 2028601217}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2028601219 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2297933044287915609, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
+  m_PrefabInstance: {fileID: 2028601217}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2028601220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2028601219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 018cdef918c3d5340b1328218492d3c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  receiver: {fileID: 1863409654}
+  characterController: {fileID: 2028601218}
+  moveSpeed: 6
+  turnSpeed: 45
+  gravity: 2
+  statusText: {fileID: 1674423168}
+  idleText: Idle
 --- !u!1 &2029302784
 GameObject:
   m_ObjectHideFlags: 0

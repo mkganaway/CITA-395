@@ -5696,6 +5696,10 @@ PrefabInstance:
       value: Idle
       objectReference: {fileID: 0}
     - target: {fileID: 5448406944201526880, guid: 4ad1edc9becc11d4d805e436701c0e85, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5448406944201526880, guid: 4ad1edc9becc11d4d805e436701c0e85, type: 3}
       propertyPath: moveSpeed
       value: 40
       objectReference: {fileID: 0}
@@ -30727,6 +30731,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5158033882322721241, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
+      propertyPath: m_Center.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7765035055222209735, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
       propertyPath: runSpeed
       value: 28
@@ -30739,9 +30747,17 @@ PrefabInstance:
       propertyPath: walkSpeed
       value: 50
       objectReference: {fileID: 0}
+    - target: {fileID: 8291823087098298398, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
+      propertyPath: m_Height
+      value: 1.6839993
+      objectReference: {fileID: 0}
+    - target: {fileID: 8291823087098298398, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
+      propertyPath: m_Center.y
+      value: 0.15800041
+      objectReference: {fileID: 0}
     - target: {fileID: 9074187479944753852, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8999996
+      value: -0.02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -30777,9 +30793,9 @@ MonoBehaviour:
   characterController: {fileID: 1079720949539290945}
   moveSpeed: 20
   turnSpeed: 45
-  gravity: 2
-  statusText: {fileID: 0}
-  idleText: 
+  gravity: 0
+  statusText: {fileID: 1851853226}
+  idleText: Idle
 --- !u!1001 &1118057645049846569
 PrefabInstance:
   m_ObjectHideFlags: 0

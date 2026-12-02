@@ -10165,8 +10165,21 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2297933044287915609, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2094628631}
   m_SourcePrefab: {fileID: 100100000, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
+--- !u!143 &1089406178 stripped
+CharacterController:
+  m_CorrespondingSourceObject: {fileID: 5158033882322721241, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
+  m_PrefabInstance: {fileID: 1089406177}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1089406179 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2297933044287915609, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
+  m_PrefabInstance: {fileID: 1089406177}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1098056008
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12997,6 +13010,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 589068119603705367, guid: 57589b00c237bc04281e5cd0bc0bb28c, type: 3}
   m_PrefabInstance: {fileID: 1447021118}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1447558900 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7215105219784823612, guid: 4ad1edc9becc11d4d805e436701c0e85, type: 3}
+  m_PrefabInstance: {fileID: 1316331132}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbba286dc10e549b2bdec947ef8dbd3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1466382023
 GameObject:
   m_ObjectHideFlags: 0
@@ -19758,6 +19782,25 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2571804009058360807, guid: b2d1fb8d148f7f7498a3662956fa0a0d, type: 3}
   m_PrefabInstance: {fileID: 1089406177}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2094628631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089406179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 018cdef918c3d5340b1328218492d3c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  receiver: {fileID: 1447558900}
+  characterController: {fileID: 1089406178}
+  moveSpeed: 6
+  turnSpeed: 45
+  gravity: 2
+  statusText: {fileID: 211984796}
+  idleText: Idle
 --- !u!1 &2111907021
 GameObject:
   m_ObjectHideFlags: 0
