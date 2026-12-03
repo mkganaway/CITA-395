@@ -80,9 +80,25 @@ import time
 turnDelaySec = 0.12  # ~120 ms
 timeSinceLastTurn = None
 lastTurnDirection = None
+hipHeightBuffer = 0.02  # hands slightly above hips won't count
 
 
-def checkForPose(rightShoulder, rightPalm, leftShoulder, leftPalm):
+def isAboveHip(palm, hip):
+
+   # do we see the hip?
+    if hip.visibility > 0.5:
+
+       # is our hand above the hip?
+       condition = palm.y < (hip.y - hipHeightBuffer)
+
+    else:
+       # hips are not visible (only see upper body)
+       condition = True
+
+    return condition
+
+
+def checkForPose(rightShoulder, rightPalm, rightHip, leftShoulder, leftPalm, leftHip):
     global oscMessage, timeSinceLastTurn, lastTurnDirection
 
     # if top of body is not visible, return
@@ -95,57 +111,63 @@ def checkForPose(rightShoulder, rightPalm, leftShoulder, leftPalm):
     # check if both hands are visible
     bothVisible = leftPalm.visibility > 0.8 and rightPalm.visibility > 0.8
 
-    # check if both hands are extended 
+    # check if hands are above hips
+    rightAboveHip = isAboveHip(rightPalm, rightHip)
+    leftAboveHip = isAboveHip(leftPalm, leftHip)
+    bothAboveHip = rightAboveHip and leftAboveHip
+
+    # check if both hands are extended and above hips
     bothExtended = (
-        leftPalm.z < (leftShoulder.z - 0.45)
-        and rightPalm.z < (rightShoulder.z - 0.45)
+        bothAboveHip
+        and leftPalm.z < (leftShoulder.z - 0.25)
+        and rightPalm.z < (rightShoulder.z - 0.25)
     )
 
-    # check if right hand is extended
-    rightExtended = rightPalm.visibility > 0.8 and rightPalm.z < (rightShoulder.z - 0.55)
+    # check if right hand is extended and above hip
+    rightExtended = ( rightPalm.visibility > 0.8
+                      and rightPalm.z < (rightShoulder.z - 0.25)  
+                      and rightAboveHip )
 
-    # check if left hand is extended
-    leftExtended = leftPalm.visibility > 0.8 and leftPalm.z < (leftShoulder.z - 0.55)
+    # check if left hand is extended and above hip
+    leftExtended = ( leftPalm.visibility > 0.8
+                     and leftPalm.z < (leftShoulder.z - 0.25)
+                     and leftAboveHip )
 
     # if both hands are visible and extended, move forward
     if bothVisible and bothExtended:
         oscMessage = "/Forward"
         timeSinceLastTurn = None
         lastTurnDirection = None
-        return
 
-    # if both hands are visible but only one is extended, don't move
-    if bothVisible and (rightExtended or leftExtended):
-        oscMessage = None
-        timeSinceLastTurn = None
-        lastTurnDirection = None
-        return
+    # if both hands are not visible and extended, check if at least one is
+    else:
+       turnDirection = None
 
-    turnDirection = None
+       # if only the right hand is visble and extended, turn right
+       if rightExtended and not leftExtended:
+           turnDirection = "/Right"
 
-    # if only the right hand is visble and extended, turn right
-    if rightExtended and not leftExtended:
-        turnDirection = "/Right"
+       # if only the left hand is visble and extended, turn left
+       elif leftExtended and not rightExtended:
+           turnDirection = "/Left"
 
-    # if only the left hand is visble and extended, turn left
-    elif leftExtended and not rightExtended:
-        turnDirection = "/Left"
+       # if we don't have a direction to turn, do nothing
+       if turnDirection is None:
+           oscMessage = None
+           timeSinceLastTurn = None
+           lastTurnDirection = None
 
-    if turnDirection is None:
-        oscMessage = None
-        timeSinceLastTurn = None
-        lastTurnDirection = None
-        return
+       else:
 
-    # slightly stagger messages to avoid registering incorrect movements
-    now = time.monotonic()
-    if turnDirection != lastTurnDirection:
-        lastTurnDirection = turnDirection
-        timeSinceLastTurn = now
-        oscMessage = None
-        
-    elif (now - timeSinceLastTurn) >= turnDelaySec:
-        oscMessage = turnDirection
+          # slightly stagger messages to avoid registering incorrect movements
+          now = time.monotonic()
+          if turnDirection != lastTurnDirection:
+              lastTurnDirection = turnDirection
+              timeSinceLastTurn = now
+              oscMessage = None
+              
+          elif (now - timeSinceLastTurn) >= turnDelaySec:
+              oscMessage = turnDirection
 
    
 
@@ -174,7 +196,7 @@ def draw():
       cv2.imshow('Camera', bgrFrame)
 
       # move the video away from edge
-      cv2.moveWindow('Camera', 50, 50)
+      cv2.moveWindow('Camera', 500, 50)
 
       # if we have a pose, get specific landmarks
       if poseResults.pose_landmarks:
@@ -182,22 +204,29 @@ def draw():
          leftShoulder  = poseResults.pose_landmarks.landmark[12]  # isolate left shoulder
 
          rightPalm = poseResults.pose_landmarks.landmark[15]  # isolate right palm 
-         leftPalm  = poseResults.pose_landmarks.landmark[16]  # isolate left palm 
+         leftPalm  = poseResults.pose_landmarks.landmark[16]  # isolate left palm
 
-         checkForPose( rightShoulder, rightPalm, leftShoulder, leftPalm )
+         rightHip = poseResults.pose_landmarks.landmark[23]  # isolate right hip
+         leftHip  = poseResults.pose_landmarks.landmark[24]  # isolate left hip  
 
+         checkForPose( rightShoulder, rightPalm, rightHip, leftShoulder, leftPalm, leftHip )
 
-   #if count % 5 == 0:
       
    if oscMessage is not None:
       oscout.sendMessage(oscMessage)
-      print(oscMessage)
+      #print(oscMessage)
 
    # requrired to display video
    cv2.waitKey(1)
 
    # keep track of which frame we're on
    count += 1
+
+# show video with pose tracking
+automate( draw )
+
+
+
 
 # show video with pose tracking
 automate( draw )
